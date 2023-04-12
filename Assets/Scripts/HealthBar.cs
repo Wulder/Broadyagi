@@ -13,10 +13,7 @@ public class HealthBar : MonoBehaviour
     public Sprite FullHp;
     public Sprite EmptyHp;
 
-    void Start()
-    {
-        
-    }
+    public GameObject Root;
 
     
     void Update()
