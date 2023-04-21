@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -81,13 +82,18 @@ public class GRID : MonoBehaviour
 
         Player.Instance.transform.position = new Vector3(V3.x, V3.y + 1, V3.z);
         _triangWithPlayer = t;
+        
     }
 
     public void MovePlayer(triang t, int maxSteps = 3)
     {
-       if(Mathf.Abs(t.transform.position.x - Player.Instance.transform.position.x) <= maxSteps && Mathf.Abs(t.transform.position.z - Player.Instance.transform.position.z) <= maxSteps)
+        int xDiff = (int)Mathf.Abs(t.transform.position.x - Player.Instance.transform.position.x);
+        int yDiff = (int)Mathf.Abs(t.transform.position.y - Player.Instance.transform.position.y);
+       if (xDiff <= maxSteps && yDiff <= maxSteps
+            && xDiff <= Player.Instance.CurrentActionCurrent && yDiff <= Player.Instance.CurrentActionCurrent)
         {
             MovePlayer(t);
+            Player.Instance.RemoveAction(Math.Max(xDiff,yDiff));
         }
     }
 }

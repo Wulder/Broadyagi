@@ -9,6 +9,9 @@ public class Player : MonoBehaviour
     private static Player _instance;
 
     [SerializeField]  private int _maxSteps = 2;
+
+    [SerializeField] private int _currentActionsCount;
+   public int CurrentActionCurrent => _currentActionsCount;
     public int MaxSteps => _maxSteps;
 
     private Dictionary<Type, State> MAP;
@@ -64,5 +67,29 @@ public class Player : MonoBehaviour
     {
         var type = this.GetState<IPlayerCHOOSEN>();
         this.SetState(type);
+    }
+
+    public void SetActionSCount(int count)
+    {
+        _currentActionsCount = count;
+    }
+
+    public void RemoveAction(int count = 1)
+    {
+        _currentActionsCount -= count;
+        if (_currentActionsCount < 0)
+            _currentActionsCount = 0;
+    }
+
+    public void AddAction(int count = 1)
+    {
+        _currentActionsCount += count;
+    }
+
+    private void OnGUI()
+    {
+        Rect rect = new Rect(Screen.width/2, Screen.height/2, 100, 100);
+        GUI.color = Color.red;
+        GUI.Label(rect, CurrentActionCurrent.ToString());
     }
 }
