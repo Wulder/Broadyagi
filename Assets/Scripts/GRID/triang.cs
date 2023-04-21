@@ -2,21 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UIElements;
 
 public class triang : MonoBehaviour, IPointerClickHandler
 {
 
     public GameObject highlight;
 
-    public Player player;
 
     public Vector3 V3;
 
-    public bool GRID = false;
-    public void Button()
-    {
-        GRID = !GRID;
-    }
+
     private void Start()
     {
         highlight.SetActive(false);
@@ -24,14 +20,17 @@ public class triang : MonoBehaviour, IPointerClickHandler
 
     private void OnMouseEnter()
     {
-        if (GRID == true)
+        if (Mathf.Abs(transform.position.x - Player.Instance.transform.position.x) <= Player.Instance.MaxSteps
+            && Mathf.Abs(transform.position.z - Player.Instance.transform.position.z) <= Player.Instance.MaxSteps
+            && transform.position != GRID.Instance.TriangWithPlayer.transform.position)
+            if (GRID.ShowGrid == true)
         {
             highlight.SetActive(true);
         }
     }
     private void OnMouseExit()
     {
-        if (GRID == true)
+        if (GRID.ShowGrid == true)
         {
             highlight.SetActive(false);
         }
@@ -39,12 +38,9 @@ public class triang : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-            if(eventData.pointerId == -1 & GRID == true)
+            if(eventData.pointerId == -1 & GRID.ShowGrid == true && transform.position != GRID.Instance.TriangWithPlayer.transform.position)
             {
-                V3 = this.transform.position;
-                this.player.transform.position = V3;
-                this.player.transform.Translate(0, 12, 0);
-                Debug.Log(V3);
+            GRID.Instance.MovePlayer(this, Player.Instance.MaxSteps);
             }
     }
 }

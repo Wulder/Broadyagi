@@ -6,6 +6,11 @@ using System;
 public class Player : MonoBehaviour
 {
 
+    private static Player _instance;
+
+    [SerializeField]  private int _maxSteps = 2;
+    public int MaxSteps => _maxSteps;
+
     private Dictionary<Type, State> MAP;
 
     private State CurrentState;
@@ -14,8 +19,17 @@ public class Player : MonoBehaviour
 
     public GameObject _selection;
 
+    public static Player Instance;
+
+    private void Awake()
+    {
+        if (_instance == null)
+            Instance = this;
+    }
     private void Start()
     {
+      
+
         this.init();
         this.SetIdle();
     }
