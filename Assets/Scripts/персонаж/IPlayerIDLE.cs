@@ -2,17 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IPlayerIDLE : IPlayerCHOOSEN, State
+public class IPlayerIDLE : State
 {
     public void Enter()
     {
-        ch = 0;
-        Debug.Log(ch);
+        Debug.Log(0);
     }
 
     public void Exit()
     {
-        ch = 1;
-        Debug.Log(ch);
+        Debug.Log(1);
     }
 }

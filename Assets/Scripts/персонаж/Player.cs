@@ -9,7 +9,10 @@ public class Player : MonoBehaviour
     private Dictionary<Type, State> MAP;
 
     private State CurrentState;
+
     public HealthBar _healthBar;
+
+    public GameObject _selection;
 
     private void Start()
     {
@@ -30,7 +33,7 @@ public class Player : MonoBehaviour
     {
         MAP = new Dictionary<Type, State>();
 
-        this.MAP[typeof(IPlayerCHOOSEN)] = new IPlayerCHOOSEN(_healthBar.Root);
+        this.MAP[typeof(IPlayerCHOOSEN)] = new IPlayerCHOOSEN(_healthBar.Root, _selection);
         this.MAP[typeof(IPlayerIDLE)] = new IPlayerIDLE();
     }
     private common GetState<common>() where common : State

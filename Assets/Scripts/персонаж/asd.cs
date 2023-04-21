@@ -6,18 +6,18 @@ using UnityEngine.EventSystems;
 public class asd : MonoBehaviour, IPointerClickHandler
 {
     public Player player;
+
+    public triang triangle;
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if(eventData.pointerId == -1)
         {
-            if (eventData.pointerId == -1)
-            {
-                this.player.SetChoosen();
-            }
-            else
-            {
-                this.player.SetIdle();
-            }
+            this.player.SetChoosen();
+        }
+        if(eventData.pointerId != -1)
+        {
+            this.player.SetIdle();
         }
     }
 }
