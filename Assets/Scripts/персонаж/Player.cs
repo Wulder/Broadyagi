@@ -6,6 +6,8 @@ using System;
 public class Player : MonoBehaviour
 {
 
+    public event Action OnActionEnd;
+
     private static Player _instance;
 
     [SerializeField]  private int _maxSteps = 2;
@@ -29,12 +31,20 @@ public class Player : MonoBehaviour
         if (_instance == null)
             Instance = this;
     }
+    private void OnEnable()
+    {
+        OnActionEnd += OnActionEndCallback;
+    }
+
+    private void OnDisable()
+    {
+        OnActionEnd -= OnActionEndCallback;
+    }
     private void Start()
     {
-      
-
-        this.init();
-        this.SetIdle();
+        init();
+        SetIdle();
+        
     }
     private void SetState(State ns)
     {
@@ -69,7 +79,8 @@ public class Player : MonoBehaviour
         this.SetState(type);
     }
 
-    public void SetActionSCount(int count)
+    #region ActionsControl
+    public void SetActionsCount(int count)
     {
         _currentActionsCount = count;
     }
@@ -77,13 +88,26 @@ public class Player : MonoBehaviour
     public void RemoveAction(int count = 1)
     {
         _currentActionsCount -= count;
-        if (_currentActionsCount < 0)
+        if (_currentActionsCount <= 0)
+        {
             _currentActionsCount = 0;
+            OnActionEnd?.Invoke();
+            
+        }
+            
     }
 
     public void AddAction(int count = 1)
     {
         _currentActionsCount += count;
+    }
+
+    #endregion
+
+    void OnActionEndCallback()
+    {
+        Debug.Log("Actions left");
+        SetActionsCount(5);
     }
 
     private void OnGUI()
